@@ -1,0 +1,283 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "win": "2.2091",
+        "mac": "2.2091",
+        "android": "2.2091",
+        "ios": "2.2091"
+    },
+    "id": "kreongd.re-relog",
+    "name": "Re:Relog",
+    "version": "v1.0.0",
+    "developer": "KreonGD",
+    "description": "A Better Version Of The Mod 'Relog' By Alphalaneous",
+    "dependencies": {
+        "alphalaneous.alphas-ui-pack": ">=v1.5.0-beta.1"
+    },
+    "resources": {
+        "fonts": {
+            "Consolas": {
+                "path": "resources/Consolas.ttf",
+                "size": 55
+            }
+        },
+        "sprites": [
+            "resources/*.png"
+        ]
+    },
+    "early-load": true,
+    "tags": ["developer", "utility", "offline", "enhancement"],
+    "links": {
+        "source": "https://github.com/kreongd/Re-Relog"
+    },
+    "settings": {
+        "console-group": {
+            "type": "title",
+            "name": "Console"
+        },
+        "toggle-console": {
+            "type": "button",
+            "buttons": {
+                "toggle": "Toggle Console"
+            }
+        },
+        "toggle-console-keybind": {
+            "type": "keybind",
+            "name": "Toggle Console Keybind",
+            "description": "The Key Used To Open The Console Window",
+            "default": ["Ctrl+F1"]
+        },
+        "console-touch-controls": {
+            "type": "bool",
+            "name": "Touch Dragging",
+            "description": "Allow Dragging And Resizing The Console With Touch Or Mouse Input",
+            "default": true
+        },
+        "console-scroll-controls": {
+            "type": "bool",
+            "name": "Scroll Wheel Controls",
+            "description": "Allow The Mouse Wheel To Scroll",
+            "default": true,
+            "platforms": ["desktop"]
+        },
+        "starting-minimized": {
+            "type": "bool",
+            "name": "Start Minimized",
+            "description": "Open The Console As A Compact Title Bar",
+            "default": false
+        },
+        "starting-compact": {
+            "type": "bool",
+            "name": "Start In Compact Mode",
+            "description": "Use The Smaller Console Dimensions When First Opening The Console",
+            "default": false
+        },
+        "auto-scroll": {
+            "type": "bool",
+            "name": "Auto-Scroll",
+            "description": "Keep The Newest Logs In View When The Console Is Already At The Bottom",
+            "default": true
+        },
+        "notify-on-error": {
+            "type": "bool",
+            "name": "Notify When An Error Is Logged",
+            "description": "Show A Notification For New Errors While The Console Is Closed",
+            "default": false
+        },
+
+        "history-group": {
+            "type": "title",
+            "name": "Log History"
+        },
+        "history-limit": {
+            "type": "int",
+            "name": "Maximum Retained Logs",
+            "description": "Maximum Number Of Log Records Kept In Memory. Hard-Capped At 100,000",
+            "min": 100,
+            "max": 100000,
+            "default": 10000,
+            "control": {
+                "arrows": true,
+                "arrow-step": 1000,
+                "big-arrows": true,
+                "slider": true,
+                "slider-step": 1000,
+                "input": true
+            }
+        },
+        "log-limit": {
+            "type": "int",
+            "name": "Logs Per Page",
+            "description": "Maximum Number Of Log Rows Per Page",
+            "min": 100,
+            "max": 5000,
+            "default": {
+                "win": 500,
+                "mac": 250,
+                "android": 100,
+                "ios": 100
+            }
+        },
+        "read-log-file": {
+            "type": "bool",
+            "name": "Read Loader Logs From File",
+            "description": "Load Valid Records From The Current Geode Log File When Re:Relog Starts",
+            "default": false,
+            "requires-restart": true
+        },
+        "filter-group": {
+            "type": "title",
+            "name": "Log Display"
+        },
+        "show-timestamps": {
+            "type": "bool",
+            "name": "Show Timestamps",
+            "description": "Shows The Time When A Line Was Produced",
+            "default": true
+        },
+        "show-severity": {
+            "type": "bool",
+            "name": "Show Severity Labels",
+            "description": "Shows The Severity Of A Line",
+            "default": true
+        },
+        "show-thread": {
+            "type": "bool",
+            "name": "Show Thread Names",
+            "default": false
+        },
+        "show-source": {
+            "type": "bool",
+            "name": "Show Mod / Log Source",
+            "default": true
+        },
+        "font-size": {
+            "type": "float",
+            "name": "Font Size",
+            "description": "The Size Of The Font Used By The Console",
+            "min": 0.5,
+            "max": 3.0,
+            "default": {
+                "win": 1.0,
+                "mac": 1.0,
+                "android": 1.5,
+                "ios": 1.5
+            },
+            "control": {
+                "arrows": true,
+                "arrow-step": 0.05,
+                "big-arrows": false,
+                "slider": true,
+                "slider-step": 0.05,
+                "input": true
+            }
+        },
+        "line-spacing": {
+            "type": "float",
+            "name": "Line Spacing",
+            "description": "The Spacing Between Lines In The Console",
+            "min": 0.0,
+            "max": 12.0,
+            "default": 2.0,
+            "control": {
+                "arrows": true,
+                "arrow-step": 0.5,
+                "slider": true,
+                "slider-step": 0.5,
+                "input": true
+            }
+        },
+        "appearance-group": {
+            "type": "title",
+            "name": "Console Appearance"
+        },
+        "background-color": {
+            "type": "color",
+            "name": "Background Color",
+            "description": "The Color Of The Console Background",
+            "default": "#000000"
+        },
+        "background-opacity": {
+            "type": "int",
+            "name": "Background Opacity",
+            "description": "The Opacity Of The Console Background",
+            "min": 0,
+            "max": 255,
+            "default": 220
+        },
+        "border-color": {
+            "type": "color",
+            "name": "Border Color",
+            "description": "The Color Of The Console Border",
+            "default": "#FFFFFF"
+        },
+        "border-opacity": {
+            "type": "int",
+            "name": "Border Opacity",
+            "min": 0,
+            "max": 255,
+            "default": 175
+        },
+        "color-group": {
+            "type": "title",
+            "name": "Severity Colors"
+        },
+        "color-trace": {
+            "type": "color",
+            "name": "Trace Color",
+            "description": "The Color For Logs With A Severity Of 'Trace'",
+            "default": "#995398"
+        },
+        "color-debug": {
+            "type": "color",
+            "name": "Debug Color",
+            "description": "The Color For Logs With A Severity Of 'Debug'",
+            "default": "#949494"
+        },
+        "color-info": {
+            "type": "color",
+            "name": "Info Color",
+            "description": "The Color For Logs With A Severity Of 'Info'",
+            "default": "#459FFF"
+        },
+        "color-warning": {
+            "type": "color",
+            "name": "Warning Color",
+            "description": "The Color For Logs With A Severity Of 'Warning'",
+            "default": "#EDE666"
+        },
+        "color-error": {
+            "type": "color",
+            "name": "Error Color",
+            "description": "The Color For Logs With A Severity Of 'Error'",
+            "default": "#FA3232"
+        },
+        "blur-title": {
+            "type": "title",
+            "name": "Blur"
+        },
+        "enable-blur": {
+            "type": "bool",
+            "name": "Enable",
+            "description": "Add Blur Behind The Console Window",
+            "default": false,
+            "enable-if": "loaded:thesillydoggo.blur-api",
+            "enable-if-description": "Requires The Blur API Mod To Be Installed And Enabled"
+        },
+        "blur-passes": {
+            "type": "int",
+            "name": "Passes",
+            "description": "Blur Quality",
+            "enable-if": "setting:enable-blur && loaded:thesillydoggo.blur-api",
+            "enable-if-description": "Requires Blur To Be Enabled And The Blur API Mod To Be Installed And Enabled",
+            "min": 1,
+            "max": 20,
+            "default": {
+                "win": 5,
+                "mac": 5,
+                "android": 3,
+                "ios": 3
+            }
+        }
+    }
+}
