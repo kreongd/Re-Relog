@@ -21,8 +21,6 @@ jobs:
             build-type: Release
           - target: android64
             build-type: Release
-          - target: ios
-            build-type: Release
     
     name: Build ${{ matrix.config.target }}
     runs-on: ubuntu-latest
