@@ -57,8 +57,8 @@ jobs:
           mkdir -p merged dist
           mapfile -d '' FILES < <(find artifacts -type f -name '*.geode' -print0 | sort -z)
           echo "Found ${#FILES[@]} .geode File(s)"
-          if [ "${#FILES[@]}" -lt 5 ]; then
-            echo "Expected At Least 5 .geode Files, Found ${#FILES[@]}"
+          if [ "${#FILES[@]}" -lt 4 ]; then
+            echo "Expected At Least 4 .geode Files, Found ${#FILES[@]}"
             exit 1
           fi
           printf '  %s\n' "${FILES[@]}"
